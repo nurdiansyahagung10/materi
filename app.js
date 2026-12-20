@@ -8,7 +8,8 @@
     mode: 'flashcards', // 'flashcards' | 'examples' | 'quiz'
     selectedModule: 'all',
     searchQuery: '',
-    statusFilter: 'all', // 'all' | 'unmastered' | 'mastered'
+    statusFilter: 'all', // 'all' | 'unmastered' | 'review' | 'mastered'
+    difficultyFilter: 'all', // 'all' | 'Dasar' | 'Menengah' | 'Menantang'
     currentIndex: 0,
     isFlipped: false,
     shuffledIds: null,
@@ -130,6 +131,7 @@
       if (state.selectedModule !== 'all' && card.module !== state.selectedModule) return false;
       const status = state.mastery[card.id];
       if (state.statusFilter === 'mastered' && status !== 'known') return false;
+      if (state.statusFilter === 'review' && status !== 'review') return false;
       if (state.statusFilter === 'unmastered' && status === 'known') return false;
       if (q) {
         const hay = `${card.tag} ${stripHtml(card.front)} ${stripHtml(card.back)}`;
@@ -149,6 +151,7 @@
     const q = state.searchQuery.trim().toLowerCase();
     return EXAMPLES.filter((ex) => {
       if (state.selectedModule !== 'all' && ex.module !== state.selectedModule) return false;
+      if (state.difficultyFilter !== 'all' && ex.difficulty !== state.difficultyFilter) return false;
       if (q) {
         const hay = `${ex.title} ${ex.source} ${stripHtml(ex.question)} ${stripHtml(ex.solution)}`;
         if (!hay.includes(q)) return false;
@@ -573,6 +576,18 @@
         });
         renderMasteryAndBadges();
         renderFlashcard();
+      });
+    });
+
+    // Difficulty filter pills (Contoh Soal)
+    document.querySelectorAll('.difficulty-filters .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.difficultyFilter = btn.dataset.difficulty;
+        document.querySelectorAll('.difficulty-filters .pill-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderMasteryAndBadges();
+        renderExamples();
       });
     });
 

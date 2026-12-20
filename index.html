@@ -141,6 +141,7 @@
             <div class="status-filters inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
               <button class="pill-btn active h-7 px-2.5 rounded-md text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400" data-filter="all">Semua</button>
               <button class="pill-btn h-7 px-2.5 rounded-md text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400" data-filter="unmastered">Belum Paham</button>
+              <button class="pill-btn h-7 px-2.5 rounded-md text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400" data-filter="review">Perlu Ulang</button>
               <button class="pill-btn h-7 px-2.5 rounded-md text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400" data-filter="mastered">Sudah Paham</button>
             </div>
             <div class="flex items-center gap-1.5">
@@ -260,13 +261,21 @@
             <h2 class="text-base sm:text-lg font-semibold tracking-tight">Contoh Soal &amp; Pembahasan</h2>
             <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Diadaptasi dari Tugas Pendahuluan, Pengolahan Data, dan Latihan di 7 modul PDF.</p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button id="expandAllExamplesBtn" class="inline-flex items-center h-8 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-200 transition">
-              Buka Semua
-            </button>
-            <button id="collapseAllExamplesBtn" class="inline-flex items-center h-8 px-2.5 rounded-lg hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition">
-              Tutup Semua
-            </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="difficulty-filters inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+              <button class="pill-btn active h-7 px-2.5 rounded-md text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400" data-difficulty="all">Semua</button>
+              <button class="pill-btn h-7 px-2.5 rounded-md text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400" data-difficulty="Dasar">Dasar</button>
+              <button class="pill-btn h-7 px-2.5 rounded-md text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400" data-difficulty="Menengah">Menengah</button>
+              <button class="pill-btn h-7 px-2.5 rounded-md text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400" data-difficulty="Menantang">Menantang</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="expandAllExamplesBtn" class="inline-flex items-center h-8 px-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-200 transition">
+                Buka Semua
+              </button>
+              <button id="collapseAllExamplesBtn" class="inline-flex items-center h-8 px-2.5 rounded-lg hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition">
+                Tutup Semua
+              </button>
+            </div>
           </div>
         </div>
         <div id="examplesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start"></div>
